@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* 1. Root Variables for Consistency */
+:root {
+  --primary-bg: #181f2a;
+  --secondary-bg: #232946;
+  --accent: #bfa76a; /* gold accent for legal feel */
+  --accent-gradient: linear-gradient(90deg, #bfa76a 0%, #e0c97f 100%);
+  --sidebar-bg: rgba(24, 31, 42, 0.92);
+  --sidebar-border: #bfa76a;
+  --text-main: #f4f6fb;
+  --text-muted: #b0b8c9;
+  --icon-color: #bfa76a;
+  --card-bg: rgba(35, 41, 70, 0.92);
+  /* Spacing scale */
+  --space-1: 0.5rem;  /* 8px */
+  --space-2: 0.75rem; /* 12px */
+  --space-3: 1rem;    /* 16px */
+  --space-4: 1.5rem;  /* 24px */
+  --space-5: 2rem;    /* 32px */
+  --space-6: 3rem;    /* 48px */
+  /* Semantic */
+  --link: #e7eaf3;
+  --link-hover: #ffffff;
+}
+
+/* 2. Global Styles */
+body {
+  background: #111 url('../assets/images/court.png') no-repeat center center fixed;
+  background-size: cover;
+  color: var(--text-main);
+  font-family: 'Inter', 'Roboto', Arial, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Containers and readable widths */
+.container, .container-fluid {
+  max-width: 1200px;
+}
+
+/* 2b. Links & Text utilities */
+a, .router-link, .router-link-active {
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+a:hover, .router-link:hover {
+  color: var(--link-hover);
+  text-shadow: 0 0 6px rgba(255,255,255,0.2);
+}
+.text-muted { color: var(--text-muted) !important; }
+.text-white { color: var(--text-main) !important; }
+.text-light { color: var(--text-main) !important; }
+
+/* 3. Sidebar */
+.sidebar-fixed {
+  background: var(--sidebar-bg);
+  border-right: 2px solid var(--sidebar-border);
+  box-shadow: 2px 0 16px rgba(35,41,70,0.10);
+  color: var(--text-main);
+}
+.nav-link {
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 1.08rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.1rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s, border 0.3s;
+}
+.nav-link.router-link-active,
+.nav-link:hover {
+  background: var(--accent-gradient);
+  color: #232946;
+  box-shadow: 0 2px 12px rgba(191,167,106,0.10);
+  border-left: 3px solid var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 4. Topbar */
+.custom-navbar {
+  background: linear-gradient(90deg, #232946 60%, #181f2a 100%);
+  color: var(--text-main);
+  box-shadow: 0 2px 8px rgba(35,41,70,0.18);
+  border-bottom: 2px solid var(--accent);
+}
+.custom-navbar .toplink { color: var(--link); }
+.custom-navbar .toplink:hover, .custom-navbar .toplink.router-link-active { color: #fff; }
+
+/* 5. Cards and Surfaces */
+.card, .content-surface {
+  background: rgba(10, 15, 30, 0.32);
+  backdrop-filter: blur(5px);
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(35,41,70,0.10);
+  padding: var(--space-5);
+  color: var(--text-main);
+}
+
+/* Consistent Card/Panel/Section Outline */
+.card, .card-glass, .panel, .section-box {
+  background: transparent !important;
+  box-shadow: 0 4px 24px rgba(35,41,70,0.10); /* depth */
+  border: 1.5px solid var(--accent, #bfa76a);
+  border-radius: 14px;
+  padding: var(--space-5) var(--space-4);
+  margin-bottom: var(--space-5);
+  color: var(--text-main, #f4f6fb);
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+.card:hover, .panel:hover, .section-box:hover {
+  box-shadow: 0 8px 32px rgba(191,167,106,0.18);
+  border-color: var(--accent, #bfa76a);
+}
+
+/* For headings inside cards/panels */
+.card h2, .panel h2, .section-box h2 {
+  color: var(--accent, #bfa76a);
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+/* 6. Buttons */
+button, .btn {
+  background: var(--accent-gradient);
+  color: #232946;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 500;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+button:hover, .btn:hover {
+  background: #bfa76a;
+  color: #232946;
+  box-shadow: 0 2px 8px rgba(191,167,106,0.15);
+}
+.btn-outline-light, .btn-outline-secondary, .btn-link {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.btn-outline-light:hover, .btn-outline-secondary:hover, .btn-link:hover {
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(191,167,106,0.15);
+}
+
+/* 7. Headings and Typography */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--accent);
+  font-family: 'Inter', 'Roboto', Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+p, li { margin: 0 0 var(--space-3); }
+h1 { font-size: 2rem; margin: 0 0 var(--space-4); }
+h2 { font-size: 1.6rem; margin: 0 0 var(--space-3); }
+h3 { font-size: 1.35rem; margin: 0 0 var(--space-3); }
+p, span, li, label {
+  color: var(--text-main);
+  font-family: inherit;
+}
+
+/* 7b. Forms */
+input[type="text"], input[type="email"], input[type="password"], textarea, select, .form-control {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-main);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+}
+input::placeholder, textarea::placeholder { color: rgba(244,246,251,0.6); }
+.form-label, label { color: var(--text-main); }
+.form-control:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(191,167,106,0.25);
+}
+
+/* 7c. Tables */
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+th, td {
+  color: var(--text-main);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding: 0.75rem 0.75rem;
+}
+th { color: var(--accent); font-weight: 700; }
+tr:hover td { background: rgba(255,255,255,0.03); }
+
+/* 8. Subtle Overlay for Readability */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 31, 42, 0.45);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 9. Main Layout Spacing */
+.main-layout {
+  display: flex;
+  min-height: 100vh;
+  gap: var(--space-4);
+  position: relative;
+  z-index: 1;
+}
+.content-area {
+  flex: 1 1 0;
+  /* Let the window provide the single scrollbar */
+  overflow-y: visible;
+  height: auto;
+  padding: var(--space-5) var(--space-5);
+  z-index: 1;
+}
+
+/* Vertical rhythm between sections */
+.content-area section + section { margin-top: var(--space-5); }
+.card + .card, .panel + .panel, .section-box + .section-box { margin-top: var(--space-4); }
+
+/* 10. Animations */
+.slide-left-enter-active, .slide-left-leave-active {
+  transition: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.slide-left-enter-from, .slide-left-leave-to {
+  opacity: 0;
+  transform: translateX(-32px) scale(0.98);
+  filter: blur(2px);
+}
+.slide-left-enter-to, .slide-left-leave-from {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  filter: blur(0);
+}
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.fade-enter-from, .fade-leave-to {
+  opacity: 0;
+}
+.fade-enter-to, .fade-leave-from {
+  opacity: 1;
+}
+
+/* 11. Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  background: #232946;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+/* 12. Responsive tweaks */
+@media (max-width: 992px) {
+  .content-area {
+    padding: var(--space-4) var(--space-3);
+  }
+  .main-layout {
+    gap: var(--space-3);
+  }
+  .card, .card-glass, .panel, .section-box {
+    padding: var(--space-4) var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+}
+
+@media (max-width: 576px) {
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.35rem; }
+  h3 { font-size: 1.2rem; }
+}
